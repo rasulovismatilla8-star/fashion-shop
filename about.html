@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" class="loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <title>MOON</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e9e4d6'/%3E%3Ccircle cx='11' cy='13' r='11' fill='%2307080c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>setTimeout(function () { document.documentElement.classList.remove("loading"); }, 1500);</script>
+</head>
+<body data-page="about" data-title="title.about">
+  <div id="siteHeader"></div>
+
+  <main>
+    <header class="page-head">
+      <span class="eyebrow reveal" data-i18n="about.eyebrow">О компании</span>
+      <h1 class="reveal" style="--d:80ms" data-i18n-html="about.title">Мы помогаем найти<br><em>свою идентичность</em></h1>
+      <p class="lead reveal" style="--d:160ms" data-i18n="about.lead"></p>
+    </header>
+
+    <section class="section">
+      <div class="section-head reveal"><h2 data-i18n-html="about.phases">Четыре фазы <em>вашего стиля</em></h2></div>
+      <div class="phases">
+        <article class="phase reveal"><div class="phase-icon ph-new"></div><h3 data-i18n="ph1.t"></h3><p data-i18n="ph1.d"></p></article>
+        <article class="phase reveal" style="--d:80ms"><div class="phase-icon ph-half"></div><h3 data-i18n="ph2.t"></h3><p data-i18n="ph2.d"></p></article>
+        <article class="phase reveal" style="--d:160ms"><div class="phase-icon ph-gib"></div><h3 data-i18n="ph3.t"></h3><p data-i18n="ph3.d"></p></article>
+        <article class="phase reveal" style="--d:240ms"><div class="phase-icon ph-full"></div><h3 data-i18n="ph4.t"></h3><p data-i18n="ph4.d"></p></article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="stats">
+        <div class="reveal"><strong>12</strong><span data-i18n="about.s1"></span></div>
+        <div class="reveal" style="--d:80ms"><strong>3</strong><span data-i18n="about.s2"></span></div>
+        <div class="reveal" style="--d:160ms"><strong>XS–XXL</strong><span data-i18n="about.s3"></span></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-2)">
+      <div class="section-head reveal"><h2 data-i18n-html="about.values">Наши <em>принципы</em></h2></div>
+      <div class="values">
+        <article class="value reveal"><span class="num">i.</span><h3 data-i18n="v1.t"></h3><p data-i18n="v1.d"></p></article>
+        <article class="value reveal" style="--d:80ms"><span class="num">ii.</span><h3 data-i18n="v2.t"></h3><p data-i18n="v2.d"></p></article>
+        <article class="value reveal" style="--d:160ms"><span class="num">iii.</span><h3 data-i18n="v3.t"></h3><p data-i18n="v3.d"></p></article>
+      </div>
+    </section>
+
+    <section class="section cta-band">
+      <div class="empty-moon reveal" style="opacity:.8"></div>
+      <h2 class="reveal" data-i18n-html="home.ph.title"></h2>
+      <a href="catalog.html" class="btn btn-primary reveal" data-i18n="about.cta">Перейти в каталог</a>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="i18n.js"></script>
+  <script src="core.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru" class="loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <title>MOON</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e9e4d6'/%3E%3Ccircle cx='11' cy='13' r='11' fill='%2307080c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>setTimeout(function () { document.documentElement.classList.remove("loading"); }, 1500);</script>
+</head>
+<body data-page="fitting" data-title="title.fitting">
+  <div id="siteHeader"></div>
+
+  <main>
+    <header class="page-head">
+      <span class="eyebrow reveal">3D Fit Studio</span>
+      <h1 class="reveal" style="--d:80ms" data-i18n-html="fit.title">3D-<em>примерка</em></h1>
+      <p class="lead reveal" style="--d:160ms" data-i18n="fit.lead"></p>
+    </header>
+
+    <section class="section">
+      <div class="fit-layout">
+        <form class="fit-panel" id="fitForm" onsubmit="return false">
+          <div class="panel-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="avatar" class="active" data-i18n="tab.avatar">Аватар</button>
+            <button type="button" role="tab" data-tab="meas" data-i18n="tab.meas">Мерки</button>
+            <button type="button" role="tab" data-tab="garment" data-i18n="tab.garment">Одежда</button>
+          </div>
+
+          <!-- ВКЛАДКА: АВАТАР -->
+          <div class="tab-pane" data-pane="avatar">
+            <div class="field">
+              <span class="label" data-i18n="fit.gender">Силуэт</span>
+              <div class="seg" data-name="gender">
+                <button type="button" data-value="f" data-i18n="fit.f">Женский</button>
+                <button type="button" data-value="m" data-i18n="fit.m">Мужской</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="height"><span data-i18n="fit.height">Рост</span> <span class="num-wrap"><input type="number" class="num" id="heightNum" min="140" max="210" /> <span data-i18n="fit.cm">см</span></span></label>
+              <input type="range" id="height" min="140" max="210" />
+            </div>
+
+            <div class="field">
+              <label for="weight"><span data-i18n="fit.weight">Вес</span> <span class="num-wrap"><input type="number" class="num" id="weightNum" min="38" max="160" /> <span data-i18n="fit.kg">кг</span></span></label>
+              <input type="range" id="weight" min="38" max="160" />
+            </div>
+
+            <div class="field">
+              <label for="muscle"><span data-i18n="fit.muscle">Мышечная масса</span> <output id="muscleOut"></output></label>
+              <input type="range" id="muscle" min="0" max="100" />
+            </div>
+
+            <div class="field" id="cupField">
+              <label for="cup"><span data-i18n="fit.cup">Объём груди</span> <output id="cupOut"></output></label>
+              <input type="range" id="cup" min="0" max="100" />
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="fit.shape">Тип фигуры</span>
+              <div class="shapes" data-name="shape">
+                <button type="button" data-value="hourglass"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M10 6h20l-7 24 7 24H10l7-24z"/></svg><span data-i18n="shape.hourglass"></span></button>
+                <button type="button" data-value="pear"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M15 6h10l2 24 7 24H6l7-24z"/></svg><span data-i18n="shape.pear"></span></button>
+                <button type="button" data-value="apple"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M12 6h16c6 14 6 32 0 48H12C6 38 6 20 12 6z"/></svg><span data-i18n="shape.apple"></span></button>
+                <button type="button" data-value="rect"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M11 6h18v48H11z"/></svg><span data-i18n="shape.rect"></span></button>
+                <button type="button" data-value="triangle"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M5 6h30l-7 24-3 24H15l-3-24z"/></svg><span data-i18n="shape.triangle"></span></button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="fit.shoes">Обувь</span>
+              <div class="seg" data-name="shoes">
+                <button type="button" data-value="none" data-i18n="shoes.none">Босиком</button>
+                <button type="button" data-value="sneakers" data-i18n="shoes.sneakers">Кеды</button>
+                <button type="button" data-value="shoes" data-i18n="shoes.shoes">Туфли</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="fit.tone">Тон кожи</span>
+              <div class="tones" id="tones">
+                <button type="button" data-tone="#ecc9b0" style="--c:#ecc9b0" aria-label="Light"></button>
+                <button type="button" data-tone="#d9b59a" style="--c:#d9b59a" aria-label="Medium light"></button>
+                <button type="button" data-tone="#b98a68" style="--c:#b98a68" aria-label="Medium"></button>
+                <button type="button" data-tone="#8a5f43" style="--c:#8a5f43" aria-label="Tan"></button>
+                <button type="button" data-tone="#5b3c2a" style="--c:#5b3c2a" aria-label="Deep"></button>
+                <button type="button" data-tone="#bfc2c9" style="--c:#bfc2c9" aria-label="Mannequin"></button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="fit.hairStyle">Причёска</span>
+              <div class="seg seg-wrap" data-name="hairStyle">
+                <button type="button" data-value="buzz" data-i18n="hair.buzz">Ёжик</button>
+                <button type="button" data-value="short" data-i18n="hair.short">Короткая</button>
+                <button type="button" data-value="bob" data-i18n="hair.bob">Каре</button>
+                <button type="button" data-value="bun" data-i18n="hair.bun">Пучок</button>
+                <button type="button" data-value="long" data-i18n="hair.long">Длинные</button>
+                <button type="button" data-value="wavy" data-i18n="hair.wavy">Волнистые</button>
+                <button type="button" data-value="ponytail" data-i18n="hair.ponytail">Хвост</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="fit.hair">Волосы</span>
+              <div class="tones" id="hairs">
+                <button type="button" data-hair="#16110e" style="--c:#16110e" aria-label="Black"></button>
+                <button type="button" data-hair="#3b2619" style="--c:#3b2619" aria-label="Dark brown"></button>
+                <button type="button" data-hair="#6b4429" style="--c:#6b4429" aria-label="Brown"></button>
+                <button type="button" data-hair="#7c3b21" style="--c:#7c3b21" aria-label="Auburn"></button>
+                <button type="button" data-hair="#b48b55" style="--c:#b48b55" aria-label="Blonde"></button>
+                <button type="button" data-hair="#a9a7a3" style="--c:#a9a7a3" aria-label="Grey"></button>
+                <button type="button" data-hair="#e6d9b8" style="--c:#e6d9b8" aria-label="Platinum"></button>
+                <button type="button" data-hair="#b5561d" style="--c:#b5561d" aria-label="Copper"></button>
+                <button type="button" data-hair="#5a1f2b" style="--c:#5a1f2b" aria-label="Burgundy"></button>
+                <button type="button" data-hair="#c9779a" style="--c:#c9779a" aria-label="Pink"></button>
+                <button type="button" data-hair="#2f4a8a" style="--c:#2f4a8a" aria-label="Blue"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА: МЕРКИ -->
+          <div class="tab-pane" data-pane="meas" hidden>
+            <p class="muted small" data-i18n="meas.note"></p>
+            <div class="meas-profile" id="measProfile" aria-live="polite"></div>
+            <div class="meas-table" id="measTable"></div>
+            <button type="button" class="btn btn-ghost full" id="measReset" data-i18n="meas.reset">Сбросить мерки</button>
+          </div>
+
+          <!-- ВКЛАДКА: ОДЕЖДА -->
+          <div class="tab-pane" data-pane="garment" hidden>
+            <p class="muted small" data-i18n="fit.outfitNote"></p>
+            <p class="muted small" data-i18n="fit.genderNote"></p>
+            <div id="outfit"></div>
+            <div class="fit-table" id="fitTable" hidden></div>
+          </div>
+
+          <div class="fit-result">
+            <div><span data-i18n="fit.weight">Вес</span><strong id="bmiOut">—</strong></div>
+            <div><span data-i18n="fit.size">Размер</span><strong id="sizeOut">—</strong></div>
+            <div><span data-i18n="fit.fit">Посадка</span><strong id="fitOut">—</strong></div>
+          </div>
+
+          <button type="button" class="btn btn-primary full" id="addTried" disabled></button>
+          <div class="spec-actions">
+            <button type="button" class="btn btn-ghost" id="specExport" data-i18n="spec.export">ТЗ для швеи (JSON)</button>
+            <button type="button" class="btn btn-ghost" id="specCopy" data-i18n="spec.copy">Копировать</button>
+          </div>
+        </form>
+
+        <div class="studio" id="studio">
+          <canvas id="fitCanvas" aria-hidden="true"></canvas>
+          <div class="studio-ui">
+            <div class="studio-top">
+              <span class="studio-brand"><span class="dot"></span><span data-i18n="fit.hud">MOON · 3D Fit Studio</span></span>
+              <div class="studio-meta">
+                <span>H <b id="hudH">—</b></span><span>W <b id="hudW">—</b></span><span>SIZE <b id="hudS">—</b></span>
+              </div>
+            </div>
+
+            <div class="studio-tools" role="toolbar">
+              <button type="button" data-tool="fitmap" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3.5 3.5"/></svg>
+                <span data-i18n="tool.fitmap">Карта посадки</span></button>
+              <button type="button" data-tool="avatar" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-6l-2-1 1.5-5h9L18 14l-2 1v6"/></svg>
+                <span data-i18n="tool.avatar">Аватар</span></button>
+              <button type="button" data-tool="rotate" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+                <span data-i18n="tool.rotate">Вращение</span></button>
+              <button type="button" data-tool="reset">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M4.5 15a8 8 0 1 0 .8-8.6L4 9"/></svg>
+                <span data-i18n="tool.reset">Сброс</span></button>
+            </div>
+
+            <div class="studio-bottom">
+              <div class="legend" id="legend" hidden>
+                <div class="legend-bar"></div>
+                <div class="legend-labels"><span data-i18n="legend.tight">Тесно</span><span data-i18n="legend.snug">Плотно</span><span data-i18n="legend.ideal">Идеально</span><span data-i18n="legend.loose">Свободно</span></div>
+              </div>
+              <div class="seg studio-views" id="views">
+                <button type="button" data-view="front" data-i18n="view.front">Спереди</button>
+                <button type="button" data-view="side" data-i18n="view.side">Сбоку</button>
+                <button type="button" data-view="back" data-i18n="view.back">Сзади</button>
+              </div>
+              <div class="studio-hint" data-i18n="fit.hint"></div>
+            </div>
+          </div>
+          <div class="holo-fallback" id="fitFallback" hidden data-i18n="fit.fallback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="i18n.js"></script>
+  <script src="core.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="avatar-data.js"></script>
+  <script src="avatar-rig.js"></script>
+  <script src="avatar.js"></script>
+  <script src="fit3d.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>
